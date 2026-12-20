@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FCF9FF" />
+    <meta
+      name="description"
+      content="QuizMaster — a modern quiz platform with categories, difficulty levels, daily challenges, achievements and a personal performance dashboard."
+    />
+    <title>QuizMaster — Modern Quiz Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ============================================================
+         ICON SPRITE
+    ============================================================ -->
+    <svg class="svg-sprite" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ring-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6C3BCE" />
+          <stop offset="55%" stop-color="#A077E8" />
+          <stop offset="100%" stop-color="#E85D75" />
+        </linearGradient>
+        <symbol id="icon-brain" viewBox="0 0 32 32">
+          <path d="M16 6.2a4 4 0 0 0-6.7 3A3.5 3.5 0 0 0 7.4 12.4c0 1 .4 1.9 1.1 2.5a3.5 3.5 0 0 0-1.3 2.9c0 1.4.9 2.6 2.2 3.2A3.5 3.5 0 0 0 13 25c1.8 0 3.3-1.4 3-3.3V6.2Z" />
+          <path d="M16 6.2a4 4 0 0 1 6.7 3A3.5 3.5 0 0 1 24.6 12.4c0 1-.4 1.9-1.1 2.5a3.5 3.5 0 0 1 1.3 2.9c0 1.4-.9 2.6-2.2 3.2A3.5 3.5 0 0 1 19 25c-1.8 0-3.3-1.4-3-3.3" />
+          <path d="M11.4 12.6a2.3 2.3 0 0 1 2.3 2.3M20.6 12.6a2.3 2.3 0 0 0-2.3 2.3M11.4 19.4a2.3 2.3 0 0 0 2.3-2.3M20.6 19.4a2.3 2.3 0 0 1-2.3-2.3" />
+        </symbol>
+        <symbol id="icon-bolt" viewBox="0 0 24 24"><path d="M13.2 2 4.8 13.4h5.6L9.6 22l9.1-11.9h-5.7L13.2 2Z" /></symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" /><path d="M12 7.4V12l3.2 2" /></symbol>
+        <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" /><path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.8c0 1.7-2.4 2-2.4 3.6" /><path d="M12 17.2h.01" /></symbol>
+        <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4.5 19.5h15" /><path d="M8 16.5V11M12.5 16.5V6.5M17 16.5v-3.6" /></symbol>
+        <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4.5 12h14M13 6.5 18.5 12 13 17.5" /></symbol>
+        <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19.5 12h-14M11 6.5 5.5 12 11 17.5" /></symbol>
+        <symbol id="icon-restart" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5" /><path d="M19.6 4.6v4.2h-4.2" /></symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5.5 12.6 10 17l8.5-9.5" /></symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" /></symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="M6.5 9.5 12 15l5.5-5.5" /></symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="3" /><path d="M4.5 8.5 12 13l7.5-4.5" /></symbol>
+        <symbol id="icon-trophy" viewBox="0 0 24 24"><path d="M7.5 4.5h9v4.2a4.5 4.5 0 0 1-9 0V4.5Z" /><path d="M7.5 6H5.2a2.3 2.3 0 0 0 2.3 4M16.5 6h2.3a2.3 2.3 0 0 1-2.3 4" /><path d="M12 13.4V17M8.6 19.5h6.8" /></symbol>
+        <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="M12 3.5 13.9 9 19.5 11 13.9 13 12 18.5 10.1 13 4.5 11 10.1 9 12 3.5Z" /></symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" /><path d="M3.8 12h16.4M12 3.6c2.2 2.3 3.3 5.2 3.3 8.4S14.2 18.1 12 20.4c-2.2-2.3-3.3-5.2-3.3-8.4S9.8 5.9 12 3.6Z" /></symbol>
+        <symbol id="icon-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" /><ellipse cx="12" cy="12" rx="9" ry="4" /><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)" /><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)" /></symbol>
+        <symbol id="icon-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" /><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M9.5 1.8v2.2M14.5 1.8v2.2M9.5 20v2.2M14.5 20v2.2M1.8 9.5H4M1.8 14.5H4M20 9.5h2.2M20 14.5h2.2" /></symbol>
+        <symbol id="icon-landmark" viewBox="0 0 24 24"><path d="M3.5 20.5h17M5 20.5V10m4.7 10.5V10m4.6 10.5V10m4.7 10.5V10M3 10l9-6.5L21 10" /></symbol>
+        <symbol id="icon-map" viewBox="0 0 24 24"><path d="M9 4.5 3.5 6.8v13L9 17.4l6 2.4 5.5-2.3v-13L15 6.9 9 4.5Z" /><path d="M9 4.5v12.9M15 6.9v12.9" /></symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24"><path d="M8.5 7.5 4 12l4.5 4.5M15.5 7.5 20 12l-4.5 4.5M13.4 5l-2.8 14" /></symbol>
+        <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6" /></symbol>
+        <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.4 8.4 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" /></symbol>
+        <symbol id="icon-volume" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4v-5Z" /><path d="M15.4 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4" /></symbol>
+        <symbol id="icon-volume-off" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4v-5Z" /><path d="m15.6 9.6 4.8 4.8M20.4 9.6l-4.8 4.8" /></symbol>
+        <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9.5 5.5v13M14.5 5.5v13" /></symbol>
+        <symbol id="icon-play" viewBox="0 0 24 24"><path d="M7.5 5.2 18 12 7.5 18.8V5.2Z" /></symbol>
+        <symbol id="icon-bookmark" viewBox="0 0 24 24"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4v-15Z" /></symbol>
+        <symbol id="icon-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.5" r="5" /><path d="M8.4 10 6 3.5h12L15.6 10M12 12.4l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3.9-1.8Z" /></symbol>
+        <symbol id="icon-fire" viewBox="0 0 24 24"><path d="M12 3.5s4.5 3.4 4.5 8a4.5 4.5 0 0 1-9 0c0-1.6.7-2.9 1.5-3.9 0 1.4.9 2.2 1.7 2.2 1 0 1.6-1 1.3-3.1-.2-1.4 0-2.6 0-3.2Z" /><path d="M7.5 13.5c-1 2.6.4 6.5 4.5 7 4.1-.5 5.5-4.4 4.5-7" /></symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4" /><circle cx="12" cy="12" r="4.6" /><circle cx="12" cy="12" r="1.1" /></symbol>
+        <symbol id="icon-flag" viewBox="0 0 24 24"><path d="M6 20.5V4.5M6 5.5h10.5l-1.8 3.5 1.8 3.5H6" /></symbol>
+        <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="3" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4" /><path d="m16 16 4 4" /></symbol>
+        <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15" /></symbol>
+        <symbol id="icon-home" viewBox="0 0 24 24"><path d="M4 10.8 12 4l8 6.8V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.2Z" /><path d="M9.5 21v-6h5v6" /></symbol>
+        <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8" /><path d="M4.8 20a7.4 7.4 0 0 1 14.4 0" /></symbol>
+        <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4.8h5v1.7M6.5 6.5l.9 13a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4l.9-13" /></symbol>
+        <symbol id="icon-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.2" /><path d="M8.4 13.4 7 21l5-2.6L17 21l-1.4-7.6" /></symbol>
+      </defs>
+    </svg>
+
+    <div id="app">
+      <!-- ==========================================================
+             SCREEN 1 — HOME
+      ========================================================== -->
+      <div class="screen screen--home is-active" id="home-screen">
+        <header class="site-header" id="site-header">
+          <nav class="nav container" aria-label="Main navigation">
+            <a class="brand" href="#home">
+              <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="#icon-brain" /></svg></span>
+              <span class="brand__name">Quiz<em>Master</em></span>
+            </a>
+
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">
+              <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="nav-menu">
+              <li><a class="nav-link is-active" href="#home">Home</a></li>
+              <li><button class="nav-link" type="button" data-go-setup>Categories</button></li>
+              <li><button class="nav-link" type="button" data-go-dashboard>Dashboard</button></li>
+              <li><a class="nav-link" href="#about">About</a></li>
+              <li><a class="nav-link" href="#features">Features</a></li>
+              <li><a class="nav-link" href="#contact">Contact</a></li>
+              <li class="nav-menu__actions">
+                <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+                  <svg class="icon icon--moon" aria-hidden="true"><use href="#icon-moon" /></svg>
+                  <svg class="icon icon--sun" aria-hidden="true"><use href="#icon-sun" /></svg>
+                </button>
+                <button class="icon-btn" type="button" data-sound-toggle aria-pressed="true" aria-label="Toggle sound">
+                  <svg class="icon icon--on" aria-hidden="true"><use href="#icon-volume" /></svg>
+                  <svg class="icon icon--off" aria-hidden="true"><use href="#icon-volume-off" /></svg>
+                </button>
+              </li>
+              <li class="nav-menu__cta">
+                <button class="btn btn--primary btn--sm" type="button" data-go-setup>New Quiz</button>
+              </li>
+            </ul>
+          </nav>
+        </header>
+
+        <main>
+          <!-- ---------- HERO ---------- -->
+          <section class="hero" id="home">
+            <span class="blob blob--one" aria-hidden="true"></span>
+            <span class="blob blob--two" aria-hidden="true"></span>
+
+            <div class="container hero__grid">
+              <div class="hero__copy">
+                <span class="badge fade-up">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-bolt" /></svg>
+                  Test Your Knowledge
+                </span>
+
+                <h1 class="hero__title fade-up delay-1">
+                  Challenge Your Mind.<br />
+                  <span class="text-gradient">Take the Quiz!</span>
+                </h1>
+
+                <p class="hero__subtitle fade-up delay-2">
+                  Answer exciting questions, learn new things, and discover how much you really know.
+                </p>
+
+                <ul class="hero__stats fade-up delay-3">
+                  <li class="stat-tile">
+                    <span class="stat-tile__icon stat-tile__icon--pink"><svg class="icon" aria-hidden="true"><use href="#icon-help" /></svg></span>
+                    <strong>6</strong>
+                    <span>Categories</span>
+                  </li>
+                  <li class="stat-tile">
+                    <span class="stat-tile__icon stat-tile__icon--purple"><svg class="icon" aria-hidden="true"><use href="#icon-clock" /></svg></span>
+                    <strong>5 Min</strong>
+                    <span>Time Limit</span>
+                  </li>
+                  <li class="stat-tile">
+                    <span class="stat-tile__icon stat-tile__icon--violet"><svg class="icon" aria-hidden="true"><use href="#icon-chart" /></svg></span>
+                    <strong>Instant</strong>
+                    <span>Results</span>
+                  </li>
+                </ul>
+
+                <div class="hero__actions fade-up delay-4">
+                  <button class="btn btn--primary btn--lg" type="button" data-start-quiz>
+                    Start Quiz
+                    <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg>
+                  </button>
+                  <button class="btn btn--ghost" type="button" data-go-setup>
+                    Customize Quiz
+                    <svg class="icon" aria-hidden="true"><use href="#icon-grid" /></svg>
+                  </button>
+                  <p class="good-luck">
+                    Good Luck!
+                    <svg class="good-luck__line" viewBox="0 0 160 12" aria-hidden="true">
+                      <path d="M3 8.5C28 3.5 62 2.5 92 5.5c22 2.2 44 3.6 65 1.2" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+                    </svg>
+                    <span class="sparkle" aria-hidden="true">✨</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="hero__visual fade-up delay-2">
+                <div class="hero__frame">
+                  <img
+                    src="assets/hero.jpg"
+                    alt="A glowing purple lightbulb floating above a stack of pastel books next to a checklist clipboard"
+                    width="900"
+                    height="1200"
+                    loading="eager"
+                  />
+                </div>
+                <span class="shape shape--ring" aria-hidden="true"></span>
+                <span class="shape shape--dot" aria-hidden="true"></span>
+                <span class="shape shape--tri" aria-hidden="true"></span>
+                <span class="shape shape--pill" aria-hidden="true"></span>
+                <div class="hero__float-card">
+                  <span class="hero__float-icon"><svg class="icon" aria-hidden="true"><use href="#icon-trophy" /></svg></span>
+                  <span><strong>60 Questions</strong>Six categories, three levels</span>
+                </div>
+              </div>
+            </div>
+
+            <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 64c210 46 430 52 660 18 250-37 470-44 780 8v30H0Z" fill="#E9D8FF" opacity=".55" />
+              <path d="M0 86c240 34 460 30 700 4 250-27 460-24 740 14v16H0Z" fill="#F8DDF0" opacity=".75" />
+            </svg>
+          </section>
+
+          <!-- ---------- DAILY CHALLENGE BAND ---------- -->
+          <section class="daily-band" aria-labelledby="daily-home-title">
+            <div class="container daily-band__inner">
+              <div class="daily-band__icon"><svg class="icon" aria-hidden="true"><use href="#icon-calendar" /></svg></div>
+              <div class="daily-band__copy">
+                <span class="daily-band__label">Daily challenge</span>
+                <h2 id="daily-home-title">Five fresh questions, every single day.</h2>
+                <p id="daily-home-status">The same round for everyone — how high can you score?</p>
+              </div>
+              <div class="daily-band__actions">
+                <span class="daily-band__date" id="daily-home-date">—</span>
+                <button class="btn btn--primary" id="daily-home-btn" type="button">
+                  Play Today’s Challenge
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ---------- ABOUT ---------- -->
+          <section class="section about" id="about">
+            <div class="container about__grid">
+              <div class="about__media">
+                <div class="about__frame">
+                  <img
+                    src="assets/about.jpg"
+                    alt="A study desk with notebooks, purple books, glasses and a mug in soft daylight"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="about__chip">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-clock" /></svg>
+                  <span><strong>05:00</strong> on the clock</span>
+                </div>
+              </div>
+
+              <div class="about__copy">
+                <span class="eyebrow">About QuizMaster</span>
+                <h2 class="section-title">A five minute workout for curious minds.</h2>
+                <p class="section-lead">
+                  Pick a category, choose your difficulty and go. Every round is shuffled, timed and
+                  scored instantly — then saved to your own dashboard so you can watch the numbers climb.
+                </p>
+                <ul class="about__list">
+                  <li>
+                    <span class="about__num">01</span>
+                    <span><strong>Answer at your own pace</strong>Jump between questions freely — your answers stay saved as you navigate.</span>
+                  </li>
+                  <li>
+                    <span class="about__num">02</span>
+                    <span><strong>Beat the countdown</strong>Pause when life interrupts; the timer stops with you and resumes exactly where it left off.</span>
+                  </li>
+                  <li>
+                    <span class="about__num">03</span>
+                    <span><strong>Learn from every round</strong>Read the explanation for each question, retry the ones you missed and download your certificate.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ---------- FEATURES ---------- -->
+          <section class="section features" id="features">
+            <div class="container features__grid">
+              <div class="features__intro">
+                <span class="eyebrow">Features</span>
+                <h2 class="section-title">Everything a good quiz platform should have.</h2>
+                <p class="section-lead">
+                  Built with clean HTML5, CSS3 and vanilla JavaScript — fast on every screen, from a
+                  phone in portrait to a wide desktop monitor.
+                </p>
+                <button class="btn btn--soft" type="button" data-start-quiz>
+                  Try a round now
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg>
+                </button>
+              </div>
+
+              <ol class="feature-list">
+                <li class="feature-item">
+                  <span class="feature-item__index">01</span>
+                  <div>
+                    <h3>Six categories, three difficulties</h3>
+                    <p>General Knowledge, Science, Technology, History, Geography and Programming — mixed, easy, medium or hard.</p>
+                  </div>
+                  <svg class="icon feature-item__icon" aria-hidden="true"><use href="#icon-grid" /></svg>
+                </li>
+                <li class="feature-item">
+                  <span class="feature-item__index">02</span>
+                  <div>
+                    <h3>Shuffled every round</h3>
+                    <p>Question order and answer positions are randomised, so no two runs play the same way.</p>
+                  </div>
+                  <svg class="icon feature-item__icon" aria-hidden="true"><use href="#icon-restart" /></svg>
+                </li>
+                <li class="feature-item">
+                  <span class="feature-item__index">03</span>
+                  <div>
+                    <h3>Pause, bookmark, retry</h3>
+                    <p>Freeze the clock, save tricky questions for later and replay only the ones you got wrong.</p>
+                  </div>
+                  <svg class="icon feature-item__icon" aria-hidden="true"><use href="#icon-pause" /></svg>
+                </li>
+                <li class="feature-item">
+                  <span class="feature-item__index">04</span>
+                  <div>
+                    <h3>Dashboard, leaderboard &amp; badges</h3>
+                    <p>Local history, average and best scores, accuracy, achievements and a certificate you can download.</p>
+                  </div>
+                  <svg class="icon feature-item__icon" aria-hidden="true"><use href="#icon-award" /></svg>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- ---------- CONTACT ---------- -->
+          <section class="section contact" id="contact">
+            <div class="container contact__card">
+              <div class="contact__copy">
+                <span class="eyebrow">Contact</span>
+                <h2 class="section-title">Got a question, or a question set?</h2>
+                <p class="section-lead">Suggest a topic for the next round, report a wrong answer, or say hello. We read every message.</p>
+                <a class="contact__mail" href="mailto:hello@quizmaster.dev">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-mail" /></svg>
+                  hello@quizmaster.dev
+                </a>
+                <p class="contact__note">Typical reply time: under one working day.</p>
+              </div>
+
+              <form class="contact__form" id="contact-form" novalidate>
+                <div class="field">
+                  <label for="contact-name">Your name</label>
+                  <input id="contact-name" name="name" type="text" placeholder="Ada Lovelace" required />
+                </div>
+                <div class="field">
+                  <label for="contact-email">Email</label>
+                  <input id="contact-email" name="email" type="email" placeholder="ada@example.com" required />
+                </div>
+                <div class="field">
+                  <label for="contact-message">Message</label>
+                  <textarea id="contact-message" name="message" rows="4" placeholder="I'd love a round about space exploration…" required></textarea>
+                </div>
+                <button class="btn btn--primary btn--block" type="submit">
+                  Send Message
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg>
+                </button>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </section>
+        </main>
+
+        <footer class="footer">
+          <div class="container footer__inner">
+            <a class="brand brand--sm" href="#home">
+              <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="#icon-brain" /></svg></span>
+              <span class="brand__name">Quiz<em>Master</em></span>
+            </a>
+            <p>CraftClash Tech · Web Development Internship · WD-001</p>
+            <p>© <span id="year">2026</span> QuizMaster. Built with HTML, CSS &amp; JavaScript.</p>
+          </div>
+        </footer>
+      </div>
+
+      <!-- ==========================================================
+             SCREEN 2 — QUIZ SETUP
+      ========================================================== -->
+      <div class="screen screen--setup" id="setup-screen" hidden>
+        <header class="quiz-topbar">
+          <div class="container quiz-topbar__inner">
+            <a class="brand brand--sm" href="#home" data-go-home>
+              <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="#icon-brain" /></svg></span>
+              <span class="brand__name">Quiz<em>Master</em></span>
+            </a>
+            <div class="topbar-actions">
+              <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+                <svg class="icon icon--moon" aria-hidden="true"><use href="#icon-moon" /></svg>
+                <svg class="icon icon--sun" aria-hidden="true"><use href="#icon-sun" /></svg>
+              </button>
+              <button class="icon-btn" type="button" data-sound-toggle aria-pressed="true" aria-label="Toggle sound">
+                <svg class="icon icon--on" aria-hidden="true"><use href="#icon-volume" /></svg>
+                <svg class="icon icon--off" aria-hidden="true"><use href="#icon-volume-off" /></svg>
+              </button>
+              <button class="btn btn--ghost btn--sm" type="button" data-go-home>Home</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="container setup-main">
+          <div class="setup-head">
+            <span class="eyebrow">Quiz setup</span>
+            <h1 class="section-title">Build your round.</h1>
+            <p class="section-lead">Choose a category, set the difficulty and decide how many questions you want to face.</p>
+          </div>
+
+          <div class="setup-grid">
+            <div class="setup-column">
+              <!-- category search -->
+              <div class="setup-block">
+                <div class="setup-block__head">
+                  <h2><span class="step-num">1</span> Category</h2>
+                  <label class="search-box" for="category-search">
+                    <svg class="icon" aria-hidden="true"><use href="#icon-search" /></svg>
+                    <input id="category-search" type="search" placeholder="Search categories…" autocomplete="off" />
+                  </label>
+                </div>
+                <div class="category-grid" id="category-grid" role="radiogroup" aria-label="Quiz category"></div>
+                <p class="setup-empty" id="category-empty" hidden>No category matches that search.</p>
+              </div>
+
+              <!-- difficulty -->
+              <div class="setup-block">
+                <div class="setup-block__head">
+                  <h2><span class="step-num">2</span> Difficulty</h2>
+                </div>
+                <div class="segmented" id="difficulty-group" role="radiogroup" aria-label="Difficulty"></div>
+              </div>
+
+              <!-- question count -->
+              <div class="setup-block">
+                <div class="setup-block__head">
+                  <h2><span class="step-num">3</span> Number of questions</h2>
+                  <span class="setup-note" id="setup-available">60 questions available</span>
+                </div>
+                <div class="chips" id="count-group" role="radiogroup" aria-label="Number of questions"></div>
+              </div>
+            </div>
+
+            <aside class="setup-side">
+              <div class="summary-card">
+                <h2>Your round</h2>
+                <dl class="summary-list">
+                  <div><dt>Category</dt><dd id="setup-cat">All Categories</dd></div>
+                  <div><dt>Difficulty</dt><dd id="setup-diff">Mixed</dd></div>
+                  <div><dt>Questions</dt><dd id="setup-count">10</dd></div>
+                  <div><dt>Time limit</dt><dd id="setup-time">05:00</dd></div>
+                </dl>
+                <button class="btn btn--primary btn--lg btn--block" id="setup-start-btn" type="button">
+                  Start Quiz
+                  <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg>
+                </button>
+                <p class="summary-hint">Questions and answers are shuffled for every round.</p>
+              </div>
+
+              <div class="instructions-card">
+                <h3><svg class="icon" aria-hidden="true"><use href="#icon-help" /></svg> Instructions</h3>
+                <ol>
+                  <li>Read each question carefully — you have four options.</li>
+                  <li>Your countdown runs from the moment you start; pause it any time.</li>
+                  <li>Move freely between questions; selections are kept.</li>
+                  <li>Bookmark questions you want to review later.</li>
+                  <li>Finish early or let the timer run out — either way you get your results.</li>
+                </ol>
+              </div>
+
+              <div class="daily-card" id="daily-card">
+                <div class="daily-card__head">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-calendar" /></svg>
+                  <span>Daily challenge</span>
+                </div>
+                <p id="daily-card-status">Five questions, the same for everyone today.</p>
+                <button class="btn btn--soft btn--block" id="daily-card-btn" type="button">Play daily challenge</button>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+
+      <!-- ==========================================================
+             SCREEN 3 — QUIZ
+      ========================================================== -->
+      <div class="screen screen--quiz" id="quiz-screen" hidden>
+        <header class="quiz-topbar">
+          <div class="container quiz-topbar__inner">
+            <a class="brand brand--sm" href="#home" data-go-home>
+              <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="#icon-brain" /></svg></span>
+              <span class="brand__name">Quiz<em>Master</em></span>
+            </a>
+
+            <div class="topbar-actions">
+              <span class="mode-chip" id="quiz-mode-label">All Categories · Mixed</span>
+              <button class="btn btn--ghost btn--sm" id="pause-btn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-pause" /></svg>
+                <span id="pause-btn-label">Pause</span>
+              </button>
+              <button class="icon-btn" type="button" data-sound-toggle aria-pressed="true" aria-label="Toggle sound">
+                <svg class="icon icon--on" aria-hidden="true"><use href="#icon-volume" /></svg>
+                <svg class="icon icon--off" aria-hidden="true"><use href="#icon-volume-off" /></svg>
+              </button>
+              <div class="timer" id="timer" role="timer" aria-live="polite" aria-label="Time remaining">
+                <svg class="icon" aria-hidden="true"><use href="#icon-clock" /></svg>
+                <span class="timer__text" id="timer-text">05:00</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div class="container quiz-progress">
+          <div class="quiz-progress__meta">
+            <span class="quiz-progress__count" id="question-number">Question 1 of 10</span>
+            <span class="quiz-progress__answered" id="answered-chip">0 answered</span>
+          </div>
+          <div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="progress-role">
+            <div class="progress__bar" id="progress-bar" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <main class="container quiz-main">
+          <article class="quiz-card" id="quiz-card">
+            <div class="quiz-card__body">
+              <div class="quiz-card__meta">
+                <span class="chip" id="question-category">General Knowledge</span>
+                <span class="difficulty-pill" id="question-difficulty">Easy</span>
+                <button class="bookmark-btn" id="bookmark-btn" type="button" aria-pressed="false" aria-label="Bookmark this question">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-bookmark" /></svg>
+                  <span id="bookmark-label">Bookmark</span>
+                </button>
+              </div>
+              <h1 class="question-text" id="question-text">Loading question…</h1>
+              <ul class="options" id="options"></ul>
+            </div>
+            <figure class="quiz-card__media" id="question-media" hidden>
+              <img id="question-image" src="" alt="" width="600" height="400" />
+            </figure>
+          </article>
+
+          <div class="quiz-actions">
+            <button class="btn btn--ghost" id="prev-btn" type="button" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-left" /></svg>
+              Previous
+            </button>
+
+            <p class="quiz-hint" id="quiz-hint">Select an option to lock in your answer</p>
+
+            <button class="btn btn--primary" id="next-btn" type="button">
+              Next Question
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg>
+            </button>
+          </div>
+
+          <p class="quiz-footnote">
+            Tip: press <kbd>A</kbd>–<kbd>D</kbd> to answer, <kbd>←</kbd> / <kbd>→</kbd> to move and <kbd>P</kbd> to pause.
+          </p>
+        </main>
+
+        <!-- pause overlay -->
+        <div class="pause-overlay" id="pause-overlay" hidden>
+          <div class="pause-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+            <span class="pause-card__icon"><svg class="icon" aria-hidden="true"><use href="#icon-pause" /></svg></span>
+            <h2 id="pause-title">Quiz paused</h2>
+            <p>The clock is stopped at <strong id="pause-time">05:00</strong> — take your time.</p>
+            <div class="pause-card__actions">
+              <button class="btn btn--primary" id="resume-btn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-play" /></svg>
+                Resume
+              </button>
+              <button class="btn btn--ghost" id="pause-restart-btn" type="button">Restart</button>
+              <button class="btn btn--ghost" id="pause-exit-btn" type="button">Exit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==========================================================
+             SCREEN 4 — RESULTS
+      ========================================================== -->
+      <div class="screen screen--result" id="result-screen" hidden>
+        <header class="quiz-topbar">
+          <div class="container quiz-topbar__inner">
+            <a class="brand brand--sm" href="#home" data-go-home>
+              <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="#icon-brain" /></svg></span>
+              <span class="brand__name">Quiz<em>Master</em></span>
+            </a>
+            <div class="topbar-actions">
+              <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+                <svg class="icon icon--moon" aria-hidden="true"><use href="#icon-moon" /></svg>
+                <svg class="icon icon--sun" aria-hidden="true"><use href="#icon-sun" /></svg>
+              </button>
+              <button class="btn btn--soft btn--sm" id="restart-btn-top" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-restart" /></svg>
+                Restart Quiz
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="container result-main">
+          <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+          <p class="eyebrow eyebrow--center" id="result-eyebrow">Quiz completed</p>
+          <h1 class="result-title" id="result-title">Congratulations!</h1>
+          <p class="result-sub" id="result-sub">You completed the quiz successfully!</p>
+
+          <div class="result-panel">
+            <div class="score-ring">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <circle class="score-ring__track" cx="80" cy="80" r="68" />
+                <circle class="score-ring__value" id="score-circle" cx="80" cy="80" r="68" />
+              </svg>
+              <div class="score-ring__label">
+                <strong><span id="score-value">0</span>/<span id="score-total">10</span></strong>
+                <span>Your Score</span>
+              </div>
+            </div>
+
+            <ul class="result-stats">
+              <li class="result-stat result-stat--correct">
+                <span class="result-stat__icon"><svg class="icon" aria-hidden="true"><use href="#icon-check" /></svg></span>
+                <strong id="stat-correct">0</strong><span>Correct</span>
+              </li>
+              <li class="result-stat result-stat--wrong">
+                <span class="result-stat__icon"><svg class="icon" aria-hidden="true"><use href="#icon-x" /></svg></span>
+                <strong id="stat-incorrect">0</strong><span>Incorrect</span>
+              </li>
+              <li class="result-stat result-stat--skipped">
+                <span class="result-stat__icon"><svg class="icon" aria-hidden="true"><use href="#icon-help" /></svg></span>
+                <strong id="stat-unanswered">0</strong><span>Unanswered</span>
+              </li>
+              <li class="result-stat result-stat--percent">
+                <span class="result-stat__icon"><svg class="icon" aria-hidden="true"><use href="#icon-chart" /></svg></span>
+                <strong><span id="stat-percent">0</span>%</strong><span>Percentage</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="result-meta">
+            <span id="result-time">Time used 00:00</span>
+            <span aria-hidden="true">•</span>
+            <span id="result-accuracy">Accuracy 0%</span>
+            <span aria-hidden="true">•</span>
+            <span id="result-round">All Categories · Mixed · 10 questions</span>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn btn--primary" id="certificate-btn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-download" /></svg>
+              Download certificate
+            </button>
+            <button class="btn btn--soft" id="retry-btn" type="button" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#icon-restart" /></svg>
+              Retry incorrect answers
+            </button>
+            <button class="btn btn--ghost" type="button" data-go-dashboard>
+              <svg class="icon" aria-hidden="true"><use href="#icon-grid" /></svg>
+              View dashboard
+            </button>
+          </div>
+
+          <section class="summary">
+            <div class="summary__head">
+              <button class="summary__toggle" id="summary-toggle" type="button" aria-expanded="false" aria-controls="summary-list">
+                <span>Answer Summary</span>
+                <svg class="icon" aria-hidden="true"><use href="#icon-chevron" /></svg>
+              </button>
+              <div class="summary-filters" id="summary-filters" role="group" aria-label="Filter answers">
+                <button class="filter-chip is-active" type="button" data-filter="all">All</button>
+                <button class="filter-chip" type="button" data-filter="wrong">Wrong</button>
+                <button class="filter-chip" type="button" data-filter="skipped">Skipped</button>
+              </div>
+            </div>
+            <div class="summary__panel" id="summary-list" hidden>
+              <ol class="summary-list" id="summary-items"></ol>
+              <p class="summary-empty" id="summary-empty" hidden>Nothing to show for this filter — nice work!</p>
+            </div>
+          </section>
+
+          <div class="result-actions">
+            <button class="btn btn--primary btn--lg" id="restart-btn" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#icon-restart" /></svg>
+              Restart Quiz
+            </button>
+            <button class="btn btn--ghost" type="button" data-go-home>Back to Home</button>
+          </div>
+        </main>
+      </div>
+
+      <!-- ==========================================================
+             SCREEN 5 — DASHBOARD
+      ========================================================== -->
+      <div class="screen screen--dashboard" id="dashboard-screen" hidden>
+        <header class="quiz-topbar">
+          <div class="container quiz-topbar__inner">
+            <a class="brand brand--sm" href="#home" data-go-home>
+              <span class="brand__mark"><svg class="icon" aria-hidden="true"><use href="#icon-brain" /></svg></span>
+              <span class="brand__name">Quiz<em>Master</em></span>
+            </a>
+            <div class="topbar-actions">
+              <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme">
+                <svg class="icon icon--moon" aria-hidden="true"><use href="#icon-moon" /></svg>
+                <svg class="icon icon--sun" aria-hidden="true"><use href="#icon-sun" /></svg>
+              </button>
+              <button class="btn btn--soft btn--sm" type="button" data-go-setup>
+                <svg class="icon" aria-hidden="true"><use href="#icon-bolt" /></svg>
+                New Quiz
+              </button>
+              <button class="btn btn--ghost btn--sm" type="button" data-go-home>Home</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="container dash-main">
+          <div class="dash-head">
+            <div>
+              <span class="eyebrow">Performance</span>
+              <h1 class="section-title">Your dashboard.</h1>
+              <p class="section-lead">Everything below is calculated from quizzes you have completed on this device.</p>
+            </div>
+            <form class="player-form" id="player-form">
+              <label for="player-name">Leaderboard name</label>
+              <div class="player-form__row">
+                <input id="player-name" type="text" placeholder="Anonymous" maxlength="18" autocomplete="off" />
+                <button class="btn btn--soft btn--sm" type="submit">Save</button>
+              </div>
+            </form>
+          </div>
+
+          <ul class="stat-row">
+            <li class="stat-card"><span class="stat-card__icon stat-card__icon--purple"><svg class="icon" aria-hidden="true"><use href="#icon-grid" /></svg></span><strong id="dash-total">0</strong><span>Total quizzes</span></li>
+            <li class="stat-card"><span class="stat-card__icon stat-card__icon--pink"><svg class="icon" aria-hidden="true"><use href="#icon-chart" /></svg></span><strong><span id="dash-average">0</span>%</strong><span>Average score</span></li>
+            <li class="stat-card"><span class="stat-card__icon stat-card__icon--violet"><svg class="icon" aria-hidden="true"><use href="#icon-trophy" /></svg></span><strong><span id="dash-best">0</span>%</strong><span>Best score</span></li>
+            <li class="stat-card"><span class="stat-card__icon stat-card__icon--green"><svg class="icon" aria-hidden="true"><use href="#icon-target" /></svg></span><strong><span id="dash-accuracy">0</span>%</strong><span>Accuracy</span></li>
+            <li class="stat-card"><span class="stat-card__icon stat-card__icon--orange"><svg class="icon" aria-hidden="true"><use href="#icon-fire" /></svg></span><strong id="dash-streak">0</strong><span>Pass streak</span></li>
+          </ul>
+
+          <section class="panel chart-panel">
+            <div class="panel__head">
+              <h2>Last rounds</h2>
+              <span class="panel__note" id="chart-note">No quizzes yet</span>
+            </div>
+            <div class="chart" id="dash-chart" aria-hidden="true"></div>
+            <p class="empty-state" id="chart-empty">Play your first quiz and your scores will show up here as a chart.</p>
+          </section>
+
+          <section class="panel">
+            <div class="panel__head">
+              <h2>Achievements</h2>
+              <span class="panel__note" id="achievement-count">0 / 8 unlocked</span>
+            </div>
+            <ul class="achievement-grid" id="achievement-grid"></ul>
+          </section>
+
+          <div class="tabs" role="tablist" aria-label="Dashboard sections">
+            <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="history">History</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="leaderboard">Leaderboard</button>
+            <button class="tab" type="button" role="tab" aria-selected="false" data-tab="bookmarks">Bookmarks <span class="tab__count" id="bookmark-count">0</span></button>
+          </div>
+
+          <section class="panel tab-panel" id="tab-history" role="tabpanel">
+            <div class="panel__head">
+              <h2>Quiz history</h2>
+              <button class="btn btn--ghost btn--sm" id="clear-history-btn" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#icon-trash" /></svg>
+                Clear
+              </button>
+            </div>
+            <ul class="history-list" id="history-list"></ul>
+            <p class="empty-state" id="history-empty">No quizzes yet — your completed rounds will be listed here.</p>
+          </section>
+
+          <section class="panel tab-panel" id="tab-leaderboard" role="tabpanel" hidden>
+            <div class="panel__head">
+              <h2>Leaderboard</h2>
+              <span class="panel__note">Top 10 scores on this device</span>
+            </div>
+            <ol class="leaderboard" id="leaderboard-list"></ol>
+            <p class="empty-state" id="leaderboard-empty">Finish a quiz to claim the top spot.</p>
+          </section>
+
+          <section class="panel tab-panel" id="tab-bookmarks" role="tabpanel" hidden>
+            <div class="panel__head">
+              <h2>Bookmarked questions</h2>
+              <label class="search-box search-box--sm" for="bookmark-search">
+                <svg class="icon" aria-hidden="true"><use href="#icon-search" /></svg>
+                <input id="bookmark-search" type="search" placeholder="Search bookmarks…" autocomplete="off" />
+              </label>
+            </div>
+            <ul class="bookmark-list" id="bookmark-list"></ul>
+            <p class="empty-state" id="bookmark-empty">No bookmarks yet — tap the bookmark icon during a quiz to save a question here.</p>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" role="status" aria-live="polite"></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
